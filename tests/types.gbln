@@ -1,0 +1,77 @@
+:| SYNTAX TEST "source.gbln" "every type suffix"
+abc<i8>(1)
+:| <--- entity.name.tag.gbln
+:| ^ punctuation.definition.type.begin.gbln
+:|  ^^ storage.type.gbln
+:|    ^ punctuation.definition.type.end.gbln
+:|     ^ punctuation.definition.value.begin.gbln
+:|      ^ constant.numeric.integer.gbln
+:|       ^ punctuation.definition.value.end.gbln
+ab<i16>(-32768)
+:| ^^^ storage.type.gbln
+:|      ^^^^^^ constant.numeric.integer.gbln
+ab<i32>(1)
+:| ^^^ storage.type.gbln
+:|      ^ constant.numeric.integer.gbln
+ab<i64>(1)
+:| ^^^ storage.type.gbln
+:|      ^ constant.numeric.integer.gbln
+ab<u8>(255)
+:| ^^ storage.type.gbln
+:|     ^^^ constant.numeric.integer.gbln
+ab<u16>(1)
+:| ^^^ storage.type.gbln
+:|      ^ constant.numeric.integer.gbln
+ab<u32>(1)
+:| ^^^ storage.type.gbln
+:|      ^ constant.numeric.integer.gbln
+ab<u64>(1)
+:| ^^^ storage.type.gbln
+:|      ^ constant.numeric.integer.gbln
+ab<f32>(19.99)
+:| ^^^ storage.type.gbln
+:|      ^^^^^ constant.numeric.float.gbln
+ab<f64>(1.23e-10)
+:| ^^^ storage.type.gbln
+:|      ^^^^^^^^ constant.numeric.float.gbln
+ab<f32>(-inf)
+:|      ^^^^ constant.language.float.gbln
+ab<f64>(NaN)
+:|      ^^^ constant.language.float.gbln
+ab<s2>(DE)
+:| ^^ storage.type.gbln
+:|     ^^ string.unquoted.gbln
+ab<s4>(北京)
+:| ^^ storage.type.gbln
+ab<s8>(x)
+:| ^^ storage.type.gbln
+ab<s16>(x)
+:| ^^^ storage.type.gbln
+ab<s32>(Alice Johnson)
+:| ^^^ storage.type.gbln
+:|      ^^^^^^^^^^^^^ string.unquoted.gbln
+ab<s64>(x)
+:| ^^^ storage.type.gbln
+ab<s128>(x)
+:| ^^^^ storage.type.gbln
+ab<s256>(x)
+:| ^^^^ storage.type.gbln
+ab<s512>(x)
+:| ^^^^ storage.type.gbln
+ab<s1024>(x)
+:| ^^^^^ storage.type.gbln
+:|        ^ string.unquoted.gbln
+ab<b>(t)
+:| ^ storage.type.gbln
+:|    ^ constant.language.boolean.gbln
+ab<b>(FALSE)
+:|    ^^^^^ constant.language.boolean.gbln
+ab<n>()
+:| ^ storage.type.gbln
+:|   ^ punctuation.definition.value.begin.gbln
+:|    ^ punctuation.definition.value.end.gbln
+ab<n>(null)
+:|    ^^^^ constant.language.null.gbln
+ab<x9>(1)
+:| ^^ invalid.illegal.type.gbln
+:|    ^ - constant.numeric

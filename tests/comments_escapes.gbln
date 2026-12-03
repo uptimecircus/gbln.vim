@@ -1,0 +1,32 @@
+:| SYNTAX TEST "source.gbln" "comments and escapes"
+:| full-line comment
+:| <-- comment.line.gbln
+id<u32>(123)  :| inline comment
+:|            ^^ comment.line.gbln punctuation.definition.comment.gbln
+:|              ^^^^^^^^^^^^^^^ comment.line.gbln
+url<s64>(http://x:|y)
+:|       ^^^^^^^^^^^ string.unquoted.gbln - comment
+path<s128>(C:\\Users\\Alice)
+:|           ^^ constant.character.escape.gbln
+:|                  ^^ constant.character.escape.gbln
+t<s64>(a\nb\rc\td)
+:|      ^^ constant.character.escape.gbln
+:|         ^^ constant.character.escape.gbln
+:|            ^^ constant.character.escape.gbln
+p<s32>(\(x + 1\) = 5)
+:|     ^^ constant.character.escape.gbln
+:|            ^^ constant.character.escape.gbln
+:|                 ^ string.unquoted.gbln
+:|                  ^ punctuation.definition.value.end.gbln
+u<s32>(unknown: \x41)
+:|              ^^ string.unquoted.gbln - constant.character.escape
+f<s64>(f(x) = (x + 1) * (x - 1))
+:|     ^^^^^^^^^^^^^^^^^^^^^^^^ string.unquoted.gbln
+:|                             ^ punctuation.definition.value.end.gbln
+h<s256>(<h1>Hello</h1>)
+:|      ^^^^^^^^^^^^^^ string.unquoted.gbln - storage.type
+:|                    ^ punctuation.definition.value.end.gbln
+g<s64>(Vec<HashMap<String, Value>>)
+:|     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ string.unquoted.gbln
+x<s32>({[braces]})
+:|     ^^^^^^^^^^ string.unquoted.gbln - punctuation.definition.object

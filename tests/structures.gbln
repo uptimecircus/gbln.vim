@@ -1,0 +1,74 @@
+:| SYNTAX TEST "source.gbln" "objects and the three kinds of array"
+company{
+:| <------- entity.name.tag.gbln
+:|     ^ punctuation.definition.object.begin.gbln
+    address{
+:|  ^^^^^^^ entity.name.tag.gbln
+:|         ^ punctuation.definition.object.begin.gbln
+        city<s32>(NYC)
+:|      ^^^^ entity.name.tag.gbln
+:|                ^^^ string.unquoted.gbln
+    }
+:|  ^ punctuation.definition.object.end.gbln
+}
+:| <- punctuation.definition.object.end.gbln
+user{id<u32>(123)name<s32>(Alice)}
+:|   ^^ entity.name.tag.gbln
+:|           ^^^ constant.numeric.integer.gbln
+:|               ^^^^ entity.name.tag.gbln
+:|                         ^^^^^ string.unquoted.gbln
+:|                               ^ punctuation.definition.object.end.gbln
+tags<s16>[rust python golang]
+:| <---- entity.name.tag.gbln
+:|   ^^^ storage.type.gbln
+:|       ^ punctuation.definition.array.begin.gbln
+:|        ^^^^ string.unquoted.gbln
+:|             ^^^^^^ string.unquoted.gbln
+:|                          ^ punctuation.definition.array.end.gbln
+nums<i32>[1 -2 3]
+:|        ^ constant.numeric.integer.gbln
+:|          ^^ constant.numeric.integer.gbln
+temps<f32>[18.5 inf]
+:|         ^^^^ constant.numeric.float.gbln
+:|              ^^^ constant.language.float.gbln
+flags<b>[t f true]
+:|       ^ constant.language.boolean.gbln
+:|               ^ punctuation.definition.array.end.gbln
+empty<i32>[]
+:|        ^ punctuation.definition.array.begin.gbln
+:|         ^ punctuation.definition.array.end.gbln
+data[
+:| <---- entity.name.tag.gbln
+:|  ^ punctuation.definition.array.begin.gbln
+    <i32>(42)
+:|  ^ punctuation.definition.type.begin.gbln
+:|   ^^^ storage.type.gbln
+:|        ^^ constant.numeric.integer.gbln
+    <s64>(hello world)
+:|        ^^^^^^^^^^^ string.unquoted.gbln
+    {id<u32>(1) name<s32>(Alice)}
+:|  ^ punctuation.definition.object.begin.gbln
+:|   ^^ entity.name.tag.gbln
+:|              ^^^^ entity.name.tag.gbln
+    <b>(t)  :| mixed
+:|      ^ constant.language.boolean.gbln
+:|          ^^^^^^^^ comment.line.gbln
+]
+:| <- punctuation.definition.array.end.gbln
+users[
+    {id<u32>(1) name<s32>(Alice) age<i8>(25)}
+:|  ^ punctuation.definition.object.begin.gbln
+:|                               ^^^ entity.name.tag.gbln
+:|                                       ^^ constant.numeric.integer.gbln
+:|                                          ^ punctuation.definition.object.end.gbln
+    {id<u32>(2) name<s32>(Bob) age<i8>(30)}
+:|                        ^^^ string.unquoted.gbln
+]
+numbers<i32>[
+    1
+:|  ^ constant.numeric.integer.gbln
+    2  :| two
+:|  ^ constant.numeric.integer.gbln
+:|     ^^^^^^ comment.line.gbln
+]
+:| <- punctuation.definition.array.end.gbln
