@@ -6,10 +6,10 @@ Syntax highlighting, filetype detection and comment settings for [GBLN](https://
 
 ```sh
 # Vim
-git clone https://gitlab.com/gbln.org/plugins/vim.git ~/.vim/pack/gbln/start/gbln
+git clone https://github.com/uptimecircus/gbln.vim.git ~/.vim/pack/gbln/start/gbln
 
 # Neovim
-git clone https://gitlab.com/gbln.org/plugins/vim.git "${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site/pack/gbln/start/gbln"
+git clone https://github.com/uptimecircus/gbln.vim.git "${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site/pack/gbln/start/gbln"
 ```
 
 Vim needs `filetype plugin on` and `syntax on` in `~/.vimrc`. Neovim enables both by default.
